@@ -3,7 +3,7 @@ import '../model/quiz.dart';
 
 class QuizService {
   late Quiz quiz;
-  late List<String> playerAnswer =[];
+  late List<String> playerAnswer = [];
   QuizService() {
     _createQuestion();
   }
@@ -24,8 +24,11 @@ class QuizService {
     List<Question> myQuestions = [q1, q2];
     quiz = Quiz(title: "Crazy Quizz", questions: myQuestions);
   }
+
   void addAnswer(String pickedQuestion) {
     playerAnswer.add(pickedQuestion);
   }
-  List<String> get answer => List.unmodifiable(playerAnswer) ;
+
+  void resetAnswer() => playerAnswer.clear();
+  List<String> get answer => List.unmodifiable(playerAnswer);
 }

@@ -40,8 +40,9 @@ class _QuizAppState extends State<QuizApp> {
     });
   }
 
-  void onReStartPressed() {
+  void onRestartPressed() {
     // todo: Navigate to the welcome screen
+    widget.quizService.resetAnswer();
     setState(() {
       qIndex = 0;
       currentPage = Screen.welcome;
@@ -53,20 +54,27 @@ class _QuizAppState extends State<QuizApp> {
     return MaterialApp(
       home: Scaffold(
         backgroundColor: AppTheme.primaryColor,
-        body: Center(
-          // Temporary welcome screen !! To be updated
-          child: switch (currentPage) {
-            Screen.welcome => WelcomeScreen(
-              title: widget.quizService.quiz.title,
-              onStartPresssed: onStartPressed,
-            ),
-            Screen.question => QuestionScreen(
-              onAnswerSelected: onAnswerSelected,
-              question: widget.quizService.quiz.questions[qIndex],
-            ),
-
-            Screen.result => ResultScreen(onReStartPressed: onReStartPressed, answerList: widget.quizService.answer, ),
-          },
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            // Temporary welcome screen !! To be updated
+            child: switch (currentPage) {
+              Screen.welcome => WelcomeScreen(
+                title: widget.quizService.quiz.title,
+                onStartPresssed: onStartPressed,
+              ),
+              Screen.question => QuestionScreen(
+                onAnswerSelected: onAnswerSelected,
+                question: widget.quizService.quiz.questions[qIndex],
+              ),
+          
+              Screen.result => ResultScreen(
+                onReStartPressed: onRestartPressed,
+                answerList: widget.quizService.answer,
+                questionList: widget.quizService.quiz.questions,
+              ),
+            },
+          ),
         ),
       ),
     );

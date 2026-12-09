@@ -12,4 +12,8 @@ class Question {
     required this.possibleAnswers,
     required this.goodAnswer, 
   });
+
+
+
+  
 }
