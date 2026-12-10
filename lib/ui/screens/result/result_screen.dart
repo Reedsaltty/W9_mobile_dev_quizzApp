@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:w9_practice/model/question.dart';
+import 'package:w9_practice/ui/screens/result/result_card.dart';
 
 import '../../widgets/app_button.dart';
 
@@ -14,18 +15,18 @@ class ResultScreen extends StatelessWidget {
   final VoidCallback onReStartPressed;
   final List<String> answerList;
   final List<Question> questionList;
-  int get score {
+ 
+    int get score {
     int correctAnswerScore = 0;
     for (var i = 0; i < questionList.length; i++) {
-       if(compare(i)) correctAnswerScore++ ;
+      if (compare(i)) correctAnswerScore++;
     }
     return correctAnswerScore;
   } // To be replaced with actual score logic
 
-  bool compare(int index){
-    return questionList[index].goodAnswer == answerList[index] ;
+  bool compare(int index) {
+    return questionList[index].goodAnswer == answerList[index];
   }
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -33,59 +34,18 @@ class ResultScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            "You got $score !",
+            "You got $score on {$questionList} !",
             style: const TextStyle(fontSize: 25, color: Colors.white),
           ),
           SizedBox(
             height: 200,
             child: ListView.builder(
-              
               itemBuilder: (context, i) {
-                return Container(
-                  margin: const EdgeInsets.symmetric(vertical: 16),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: compare(i) ? Colors.green : Colors.red,
-                      width: 2,
-                    ),
-                  ),
-                  child: Row(
-                    spacing: 10,
-                    children: [
-                      CircleAvatar(
-                        radius: 15,
-                        backgroundColor: compare(i) ? Colors.green : Colors.red,
-                        child: Icon(
-                          compare(i) ? Icons.check : Icons.close,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              questionList[i].title,
-                              style: const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            Text(
-                              compare(i)
-                                  ? "Correct: \"${answerList[i]}\""
-                                  : "You picked \"${answerList[i]}\", correct is \"${questionList[i].goodAnswer}\"",
-                              style: TextStyle(
-                                color: compare(i) ? Colors.green : Colors.red,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                return ResultCard(
+                  answerList: answerList,
+                  questionList: questionList,
+                  i: i,
+                  compare:  compare,
                 );
               },
               itemCount: answerList.length,
